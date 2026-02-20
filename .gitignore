@@ -196,3 +196,20 @@ fabric.properties
 
 # Editor-based Rest Client
 .idea/httpRequests
+
+# pixi environments
+.pixi/
+pixi.lock
+
+# Data & model files
+data/
+asset/example_videos/
+asset/example_videos_airoa/
+
+# Checkpoints
+release_checkpoint/
+
+# Experiment outputs
+experiments_*/
+outputs/
+outputs_video/
