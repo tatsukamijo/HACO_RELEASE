@@ -83,9 +83,7 @@ class ContactRenderer():
             rot = trimesh.transformations.rotation_matrix(
                 np.radians(sideview_angle), [0, 1, 0])
             out_mesh.apply_transform(rot)
-            out_mesh = pyrender.Mesh.from_trimesh(
-                out_mesh,
-                material=material)
+            out_mesh = pyrender.Mesh.from_trimesh(out_mesh)
             mesh_pose = np.eye(4)
             scene.add(out_mesh, pose=mesh_pose, name='mesh')
 
@@ -104,9 +102,7 @@ class ContactRenderer():
             rot = trimesh.transformations.rotation_matrix(
                 np.radians(topview_angle), [1, 0, 0])
             out_mesh.apply_transform(rot)
-            out_mesh = pyrender.Mesh.from_trimesh(
-                out_mesh,
-                material=material)
+            out_mesh = pyrender.Mesh.from_trimesh(out_mesh)
             mesh_pose = np.eye(4)
             scene.add(out_mesh, pose=mesh_pose, name='mesh')
 
@@ -176,7 +172,7 @@ class ContactRenderer():
             out_mesh.apply_translation(right_shift)
 
             # Create pyrender mesh and add to scene
-            mesh_node = pyrender.Mesh.from_trimesh(out_mesh, material=material)
+            mesh_node = pyrender.Mesh.from_trimesh(out_mesh)
             mesh_pose = np.eye(4)
             scene.add(mesh_node, pose=mesh_pose, name='mesh')
 
