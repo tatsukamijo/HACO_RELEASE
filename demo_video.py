@@ -88,11 +88,12 @@ for i, video_name in tqdm(enumerate(video_files), total=len(video_files)):
 
     # Extract meaningful video segment
     frames_with_hand = extract_frames_with_hand(cap, detector, args.detector)
-    longest_segment = find_longest_continuous_segment(frames_with_hand)
 
-    if not longest_segment:
-        print(f"No hand detected in any continuous segment for {video_name}")
+    if not frames_with_hand:
+        print(f"No hand detected in any frame for {video_name}")
         continue
+
+    longest_segment = frames_with_hand
 
     writer = None
     smoothed_bbox = None
